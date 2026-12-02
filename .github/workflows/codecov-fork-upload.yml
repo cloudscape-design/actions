@@ -152,7 +152,7 @@ jobs:
       # never from the artifact, so a fork cannot attribute coverage to an arbitrary commit.
       - name: Upload coverage to Codecov
         if: ${{ steps.network.outputs.ready == 'true' }}
-        uses: codecov/codecov-action@v5
+        uses: codecov/codecov-action@v7
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           disable_search: true
