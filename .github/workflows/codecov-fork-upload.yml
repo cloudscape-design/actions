@@ -38,7 +38,7 @@ jobs:
       # the run ID from the caller's workflow_run payload. Cross-run downloads require the token
       # and actions: read.
       - name: Download coverage artifact
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: ${{ inputs.artifact-name }}
           path: coverage

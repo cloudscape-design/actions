@@ -32,7 +32,7 @@ jobs:
     # This job must never check out or execute fork code; it only deploys the artifact built without secrets.
     steps:
       - name: Download artifact
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: ${{ inputs.artifact-name }}
           path: build

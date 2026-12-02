@@ -53,7 +53,7 @@ runs:
 
     - name: Download dependencies artifacts
       id: download-artifacts
-      uses: actions/download-artifact@v4
+      uses: actions/download-artifact@v8
       with:
         pattern: cloudscape-design-*
         path: ./.build-cache
@@ -132,14 +132,14 @@ runs:
 
     - name: Upload build artifacts
       if: ${{ inputs.skip-build-artifact != 'true' && (inputs.react-version == '' || inputs.react-version == '16') }}
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       with:
         name: ${{ steps.sanitize.outputs.sanitized_name }}
         path: lib/*.tgz
 
     - name: Upload additional artifacts
       if: ${{ always() && inputs.artifact-path != '' && inputs.artifact-name != '' }}
-      uses: actions/upload-artifact@v4
+      uses: actions/upload-artifact@v7
       with:
         name: ${{ inputs.artifact-name }}
         path: ${{ inputs.artifact-path }}
