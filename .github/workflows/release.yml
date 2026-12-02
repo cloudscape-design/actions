@@ -48,7 +48,7 @@ jobs:
         if: ${{ inputs.skip-test == false }}
       - name: Upload release artifacts
         id: upload-release
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@v7
         with:
           name: release
           path: lib
