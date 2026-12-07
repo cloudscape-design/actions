@@ -214,22 +214,28 @@ exports[`applyRulesets > applies all of the rulesets 1`] = `
                 "context": "dry-run / Build theming-core",
               },
               {
-                "context": "dry-run / Components accessibility tests shards (1/6)",
+                "context": "dry-run / Components accessibility tests shards (1/8)",
               },
               {
-                "context": "dry-run / Components accessibility tests shards (2/6)",
+                "context": "dry-run / Components accessibility tests shards (2/8)",
               },
               {
-                "context": "dry-run / Components accessibility tests shards (3/6)",
+                "context": "dry-run / Components accessibility tests shards (3/8)",
               },
               {
-                "context": "dry-run / Components accessibility tests shards (4/6)",
+                "context": "dry-run / Components accessibility tests shards (4/8)",
               },
               {
-                "context": "dry-run / Components accessibility tests shards (5/6)",
+                "context": "dry-run / Components accessibility tests shards (5/8)",
               },
               {
-                "context": "dry-run / Components accessibility tests shards (6/6)",
+                "context": "dry-run / Components accessibility tests shards (6/8)",
+              },
+              {
+                "context": "dry-run / Components accessibility tests shards (7/8)",
+              },
+              {
+                "context": "dry-run / Components accessibility tests shards (8/8)",
               },
               {
                 "context": "dry-run / Components integration tests shards (React 16, shard 1/4)",
