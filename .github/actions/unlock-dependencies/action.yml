@@ -2,5 +2,5 @@ name: Unlock Cloudscape dependencies in package-lock
 description: Removes all @cloudscape-design dependencies from package-lock file
 
 runs:
-  using: 'node20'
+  using: 'node24'
   main: 'index.js'
