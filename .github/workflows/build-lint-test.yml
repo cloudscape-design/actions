@@ -83,7 +83,7 @@ jobs:
           react-version: ${{ inputs.react-version }}
       - name: Codecov
         if: ${{ inputs.skip-codecov == false && !(github.event_name == 'pull_request' && github.event.pull_request.head.repo.full_name != github.repository) }}
-        uses: codecov/codecov-action@v4
+        uses: codecov/codecov-action@v7
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           fail_ci_if_error: true
