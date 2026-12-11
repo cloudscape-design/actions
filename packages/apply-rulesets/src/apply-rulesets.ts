@@ -1,5 +1,7 @@
 import {
   BASIC_CHECKS,
+  CHART_COMPONENTS_CHECKS,
+  CHART_COMPONENTS_REPOS,
   CODECOV_CHECKS,
   CODECOV_REPOS,
   COMPONENTS_CHECKS,
@@ -65,6 +67,21 @@ export async function applyRulesets() {
         parameters: {
           strict_required_status_checks_policy: true,
           required_status_checks: COMPONENTS_CHECKS.map(context => ({ context })),
+        },
+      },
+    ],
+  });
+
+  await createOrUpdateRuleset({
+    name: 'Chart components rulesets',
+    level: 'org',
+    repos: CHART_COMPONENTS_REPOS,
+    rules: [
+      {
+        type: 'required_status_checks',
+        parameters: {
+          strict_required_status_checks_policy: true,
+          required_status_checks: CHART_COMPONENTS_CHECKS.map(context => ({ context })),
         },
       },
     ],
