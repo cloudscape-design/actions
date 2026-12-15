@@ -1,0 +1,68 @@
+name: publish-npm
+on:
+  workflow_call:
+    inputs:
+      package:     { type: string,  required: true }
+      version:     { type: string,  required: true }
+      tarball-url: { type: string,  required: true }
+      integrity:   { type: string,  required: true }
+      dist-tag:    { type: string,  required: true }
+      dry-run:     { type: boolean, required: true }
+
+permissions:
+  id-token: write
+  contents: read
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    environment: npm-publish
+    concurrency: npm-publish-${{ inputs.package }}
+    env:
+      STAGING_URL_PREFIX: https://cloudscape-design-npm-publish-staging.s3.us-east-1.amazonaws.com/
+    steps:
+      - name: Only allow releases from main
+        env: { REF: "${{ github.ref }}" }
+        run: |
+          [ "$REF" = "refs/heads/main" ] || { echo "Releases are only allowed from main, not $REF"; exit 1; }
+
+      - name: Only allow tarballs from the staging bucket
+        env: { URL: "${{ inputs.tarball-url }}" }
+        run: |
+          case "$URL" in
+            "$STAGING_URL_PREFIX"*) ;;
+            *) echo "tarball-url must start with $STAGING_URL_PREFIX"; exit 1 ;;
+          esac
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+          registry-url: https://registry.npmjs.org
+
+      - name: Check npm version (trusted publishing needs >= 11.5.1)
+        run: |
+          v="$(npm --version)"
+          printf '%s\n' 11.5.1 "$v" | sort -V -C || { echo "npm $v is too old for trusted publishing"; exit 1; }
+
+      - name: Download and verify tarball
+        env: { URL: "${{ inputs.tarball-url }}", INTEGRITY: "${{ inputs.integrity }}" }
+        run: |
+          # No -L: following a redirect would download from a host that the check above did not allow
+          curl -fsS --proto '=https' "$URL" -o package.tgz
+          actual="sha512-$(openssl dgst -sha512 -binary package.tgz | base64 -w0)"
+          [ "$actual" = "$INTEGRITY" ] || { echo "Integrity mismatch: expected $INTEGRITY, got $actual"; exit 1; }
+
+      - name: Check name and version in the tarball
+        env: { PACKAGE: "${{ inputs.package }}", VERSION: "${{ inputs.version }}" }
+        run: |
+          tar -xOzf package.tgz package/package.json > pkg.json
+          name="$(jq -r .name pkg.json)"; version="$(jq -r .version pkg.json)"
+          [ "$name" = "$PACKAGE" ] && [ "$version" = "$VERSION" ] \
+            || { echo "Tarball is $name@$version, expected $PACKAGE@$VERSION"; exit 1; }
+
+      - name: Publish
+        env: { TAG: "${{ inputs.dist-tag }}", DRY: "${{ inputs.dry-run }}" }
+        run: |
+          args=(--access public --tag "$TAG")
+          if [ "$DRY" = "true" ]; then args+=(--dry-run); fi
+          npm publish ./package.tgz "${args[@]}"
