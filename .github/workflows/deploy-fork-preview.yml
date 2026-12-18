@@ -10,7 +10,7 @@ on:
   workflow_call:
     inputs:
       artifact-name:
-        description: Artifact to download/deploy; also the target path and the `fork-` environment suffix
+        description: Artifact to download/deploy; also the target path and part of the `fork-` environment name
         type: string
         required: true
 
@@ -32,7 +32,7 @@ jobs:
     # This job must never check out or execute fork code; it only deploys the artifact built without secrets.
     steps:
       - name: Download artifact
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: ${{ inputs.artifact-name }}
           path: build
@@ -51,9 +51,10 @@ jobs:
           commit-sha: ${{ github.event.workflow_run.head_sha }}
       # workflow_run uses the default branch ref, so explicitly attach the deployment to the fork PR commit
       - name: Attach deployment to pull request
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         env:
-          DEPLOYMENT_ENVIRONMENT: fork-${{ inputs.artifact-name }}
+          # Keep each fork commit in a distinct environment so another fork PR cannot inactivate its preview.
+          DEPLOYMENT_ENVIRONMENT: fork-${{ inputs.artifact-name }}-${{ github.event.workflow_run.head_sha }}
           ENVIRONMENT_URL: ${{ steps.deploy.outputs.preview-url }}index.html
         with:
           script: |
