@@ -8,5 +8,5 @@ outputs:
   matrix:
     description: 'JSON matrix for subsequent build jobs'    
 runs:
-  using: 'node20'
+  using: 'node24'
   main: 'index.js'

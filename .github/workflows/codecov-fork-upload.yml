@@ -38,7 +38,7 @@ jobs:
       # the run ID from the caller's workflow_run payload. Cross-run downloads require the token
       # and actions: read.
       - name: Download coverage artifact
-        uses: actions/download-artifact@v4
+        uses: actions/download-artifact@v8
         with:
           name: ${{ inputs.artifact-name }}
           path: coverage
@@ -118,7 +118,7 @@ jobs:
       # fails closed unless exactly one pull request matches.
       - name: Resolve pull request from head SHA
         id: pull-request
-        uses: actions/github-script@v7
+        uses: actions/github-script@v9
         env:
           HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
           HEAD_REPOSITORY: ${{ github.event.workflow_run.head_repository.full_name }}
@@ -152,7 +152,7 @@ jobs:
       # never from the artifact, so a fork cannot attribute coverage to an arbitrary commit.
       - name: Upload coverage to Codecov
         if: ${{ steps.network.outputs.ready == 'true' }}
-        uses: codecov/codecov-action@v5
+        uses: codecov/codecov-action@v7
         with:
           token: ${{ secrets.CODECOV_TOKEN }}
           disable_search: true
